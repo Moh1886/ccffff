@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>جدول الحصص</title>
+    <style>
+        body { font-family: Arial, sans-serif; direction: rtl; background: #f7f7f7; }
+        h1 { text-align: center; color: #333; }
+        table { width: 90%; margin: auto; border-collapse: collapse; background: #fff; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background: #4CAF50; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        form { width: 90%; margin: 20px auto; background: #fff; padding: 15px; border-radius: 5px; }
+        select, input[type="text"], button {
+            padding: 7px; margin: 5px; border: 1px solid #ccc; border-radius: 3px;
+        }
+        button { background: #4CAF50; color: white; cursor: pointer; }
+        button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>📚 جدول الحصص</h1>
+
+    <!-- فورم لإضافة / تعديل جدول يوم -->
+    <form method="POST">
+        <label>اختر اليوم:</label>
+        <select name="day" required>
+            <option value="الأحد">الأحد</option>
+            <option value="الاثنين">الاثنين</option>
+            <option value="الثلاثاء">الثلاثاء</option>
+            <option value="الأربعاء">الأربعاء</option>
+            <option value="الخميس">الخميس</option>
+        </select><br>
+
+        {% for i in range(1,9) %}
+            <input type="text" name="p{{i}}" placeholder="الحصة {{i}}">
+        {% endfor %}
+        <br>
+        <button type="submit">💾 حفظ الجدول</button>
+    </form>
+
+    <!-- عرض الجدول -->
+    <table>
+        <tr>
+            <th>اليوم</th>
+            {% for i in range(1,9) %}
+                <th>الحصة {{i}}</th>
+            {% endfor %}
+        </tr>
+
+        {% for day, subjects in table.items() %}
+        <tr>
+            <td>{{ day }}</td>
+            {% for subject in subjects %}
+                <td>{{ subject if subject else '-' }}</td>
+            {% endfor %}
+            {% for i in range(8 - subjects|length) %}
+                <td>-</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة التحكم</title>
+    <style>
+        body { font-family: Arial, sans-serif; direction: rtl; background: #f7f7f7; }
+        h1 { text-align: center; }
+        .notifications {
+            width: 90%; margin: auto; margin-top: 20px;
+            background: #fff3cd; padding: 10px; border: 1px solid #ffeeba;
+            border-radius: 5px; color: #856404;
+        }
+        a { display: block; margin: 10px auto; width: 200px; text-align: center; padding: 10px; background: #4CAF50; color: white; text-decoration: none; border-radius: 5px; }
+        a:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>📚 نظام المذاكرة</h1>
+
+    {% if notifications %}
+    <div class="notifications">
+        <h3>🔔 إشعارات</h3>
+        <ul>
+        {% for n in notifications %}
+            <li>{{ n }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <a href="/schedule">📅 جدول الحصص</a>
+    <a href="/lessons">📖 الدروس</a>
+    <a href="/tasks">📌 المهام</a>
+    <a href="/homework">📘 الواجب</a>
+    <a href="/exams">📝 الامتحانات</a>
+</body>
+</html>

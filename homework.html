@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>الواجب</title>
+    <style>
+        body { font-family: Arial, sans-serif; direction: rtl; background: #f7f7f7; }
+        h1 { text-align: center; }
+        form, table { width: 90%; margin: auto; background: #fff; padding: 15px; border-radius: 5px; }
+        table { border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background: #2196F3; color: #fff; }
+        img { max-width: 100px; }
+    </style>
+</head>
+<body>
+    <h1>📖 الواجب</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="subject" placeholder="المادة" required>
+        <input type="text" name="details" placeholder="التفاصيل" required>
+        <input type="date" name="date" required>
+        <input type="time" name="time" required>
+        <input type="file" name="image">
+        <button type="submit">إضافة</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>المادة</th>
+            <th>التفاصيل</th>
+            <th>الصورة</th>
+            <th>التاريخ</th>
+            <th>الوقت</th>
+        </tr>
+        {% for h in homework %}
+        <tr>
+            <td>{{ h[1] }}</td>
+            <td>{{ h[2] }}</td>
+            <td>
+                {% if h[3] %}
+                <img src="{{ url_for('uploaded_file', filename=h[3]) }}" alt="واجب">
+                {% else %}-{% endif %}
+            </td>
+            <td>{{ h[4] }}</td>
+            <td>{{ h[5] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>المهام</title>
+    <style>
+        body { font-family: Arial, sans-serif; direction: rtl; background: #f7f7f7; }
+        h1 { text-align: center; }
+        form, table { width: 90%; margin: auto; background: #fff; padding: 15px; border-radius: 5px; }
+        table { border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background: #4CAF50; color: #fff; }
+    </style>
+</head>
+<body>
+    <h1>📌 المهام</h1>
+    <form method="POST">
+        <input type="text" name="subject" placeholder="المادة" required>
+        <input type="text" name="description" placeholder="الوصف" required>
+        <input type="date" name="date" required>
+        <input type="time" name="time" required>
+        <button type="submit">إضافة</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>المادة</th>
+            <th>الوصف</th>
+            <th>التاريخ</th>
+            <th>الوقت</th>
+        </tr>
+        {% for t in tasks %}
+        <tr>
+            <td>{{ t[1] }}</td>
+            <td>{{ t[2] }}</td>
+            <td>{{ t[3] }}</td>
+            <td>{{ t[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
